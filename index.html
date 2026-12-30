@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Old Quarter: FPS bot demo</title>
+<meta name="description" content="A playable first-person shooter concept demo with AI bots, team battle and free-for-all, on desktop and phone.">
+<meta name="theme-color" content="#1c1510">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d6f7c'/><path d='M8 27V14q1-7 8-10q7 3 8 10v13z' fill='%23f0dfbd'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="load">
+<canvas id="view"></canvas>
+<div id="hud" aria-hidden="true">
+  <div id="hurt"></div><div id="hurtDir"><i></i></div>
+  <canvas id="mini" width="300" height="300"></canvas>
+  <div id="score"><b id="sA">0</b><div><span id="clock">5:00</span><small id="modeName"></small></div><b id="sB">0</b><small id="goal"></small></div>
+  <ul id="feed"></ul>
+  <div id="cross"><i></i><i></i><i></i><i></i><u></u></div><div id="mark"><i></i><i></i><i></i><i></i></div><div id="toast"></div>
+  <div id="hp"><span id="hpNum">100</span><div><i id="hpBar"></i></div></div>
+  <div id="ammoBox"><small id="gunName"></small><b id="ammo">30</b><span id="magSize">30</span></div>
+  <div id="dead" hidden><strong id="killer"></strong><span id="respawn"></span></div>
+  <div id="tab" hidden><table id="tabBoard"></table></div>
+  <div id="pad"><div id="stick"><i id="nub"></i></div><button id="bFire">Fire</button><button id="bAim">Aim</button><button id="bJump">Jump</button><button id="bCrouch">Crouch</button><button id="bReload">Reload</button><button id="bSwap">Swap</button><button id="bPause">Pause</button></div>
+</div>
+<main id="menu" class="screen">
+  <h1>Old Quarter</h1>
+  <p>Hold the old city against AI bots. A playable concept demo, running in your browser.</p>
+  <form onsubmit="return false">
+    <fieldset><legend>Mode</legend><label><input type="radio" name="mode" value="team" checked><span>Team battle<small>4 v 4, first to 30</small></span></label><label><input type="radio" name="mode" value="ffa"><span>Free-for-all<small>8 fighters, first to 15</small></span></label></fieldset>
+    <fieldset class="three"><legend>Bot difficulty</legend><label><input type="radio" name="level" value="easy"><span>Easy</span></label><label><input type="radio" name="level" value="normal" checked><span>Normal</span></label><label><input type="radio" name="level" value="hard"><span>Hard</span></label></fieldset>
+    <button id="play" class="go">Play</button>
+  </form>
+  <dl class="keys desk"><dt>W A S D</dt><dd>Move</dd><dt>Mouse</dt><dd>Look, fire</dd><dt>Right click</dt><dd>Aim</dd><dt>Shift</dt><dd>Sprint</dd><dt>Space</dt><dd>Jump</dd><dt>C</dt><dd>Crouch</dd><dt>R</dt><dd>Reload</dd><dt>Q</dt><dd>Swap weapon</dd><dt>Tab</dt><dd>Scores</dd></dl>
+  <p class="keys tch">Left thumb moves, right thumb looks. Drag on Fire to shoot and aim together. Best in landscape.</p>
+</main>
+<section id="paused" class="screen"><h2>Paused</h2><label class="row">Look sensitivity<input id="sens" type="range" min=".3" max="2.5" step=".1" value="1"></label><label class="row">Mute sound<input id="mute" type="checkbox"></label><button id="resume" class="go">Resume</button><button class="toMenu alt">Quit to menu</button></section>
+<section id="ended" class="screen"><h2 id="endTitle"></h2><p id="endSub"></p><table id="endBoard"></table><button id="again" class="go">Play again</button><button class="toMenu alt">Menu</button></section>
+<div id="load">Building the map…</div>
+<div id="fail">This demo needs WebGL. Please open it in a current version of Chrome, Edge, Firefox or Safari.</div>
+<script src="game.js" defer></script>
+</body>
+</html>
